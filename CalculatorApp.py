@@ -1,6 +1,6 @@
 import tkinter as tk
 
-# ── Colour Palette ──────────────────────────────────────────────
+# Colour Palette 
 BG          = "#0d0d0d"
 DISPLAY_BG  = "#1a1a1a"
 HIST_BG     = "#111111"
@@ -30,8 +30,6 @@ BACK_HOVER  = "#ffa040"
 SPEC_BG     = "#7b2d8b"   # purple for special (%, .)
 SPEC_FG     = "#ffffff"
 SPEC_HOVER  = "#9b3dab"
-# ────────────────────────────────────────────────────────────────
-
 
 class CalculatorApp:
     def __init__(self, root):
@@ -49,10 +47,10 @@ class CalculatorApp:
         self._build_ui()
         self._bind_keys()
 
-    # ── UI Construction ─────────────────────────────────────────
+    # UI Construction 
 
     def _build_ui(self):
-        # ── History panel ──
+        # History panel
         hist_frame = tk.Frame(self.root, bg=HIST_BG, pady=4)
         hist_frame.pack(fill="x", padx=12, pady=(12, 0))
 
@@ -68,14 +66,14 @@ class CalculatorApp:
         )
         self.history_box.pack(fill="x", padx=6, pady=(2, 4))
 
-        # ── Expression label ──
+        # Expression label
         self.expr_var = tk.StringVar(value="")
         tk.Label(
             self.root, textvariable=self.expr_var,
             bg=BG, fg=EXPR_FG, font=("Courier", 12), anchor="e"
         ).pack(fill="x", padx=16, pady=(10, 0))
 
-        # ── Main display ──
+        # Main display 
         self.display = tk.Entry(
             self.root, font=("Courier", 28, "bold"),
             bd=0, relief="flat", justify="right",
@@ -85,11 +83,11 @@ class CalculatorApp:
         self.display.pack(fill="x", padx=12, pady=(2, 10), ipady=12)
         self.display.insert(0, "0")
 
-        # ── Buttons ──
+        # Buttons 
         btn_frame = tk.Frame(self.root, bg=BG)
         btn_frame.pack(fill="both", expand=True, padx=10, pady=(0, 10))
 
-        #   (label,  row, col, bg,       fg,       hover)
+        # (label,  row, col, bg,       fg,       hover)
         layout = [
             ("C",   0, 0, CLR_BG,  CLR_FG,  CLR_HOVER),
             ("⌫",   0, 1, BACK_BG, BACK_FG, BACK_HOVER),
@@ -130,8 +128,7 @@ class CalculatorApp:
         for i in range(4):
             btn_frame.grid_columnconfigure(i, weight=1)
 
-    # ── Keyboard Bindings ────────────────────────────────────────
-
+    # Keyboard Bindings 
     def _bind_keys(self):
         self.root.bind("<Key>", self._on_key)
 
@@ -150,12 +147,11 @@ class CalculatorApp:
         elif key in "+-*/.%":
             self.handle_input(key)
 
-    # ── Input Handler ────────────────────────────────────────────
-
+    # Input Handler
     def handle_input(self, text):
         current = self.display.get()
 
-        # ── Clear ──
+        # Clear 
         if text == "C":
             self._set_display("0")
             self.num1           = 0.0
@@ -164,7 +160,7 @@ class CalculatorApp:
             self.just_evaluated = False
             self.expr_var.set("")
 
-        # ── Backspace ──
+        # Backspace
         elif text == "⌫":
             if current == "Error":
                 self._set_display("0")
@@ -172,14 +168,14 @@ class CalculatorApp:
             new = current[:-1]
             self._set_display(new if new and new not in ("-", "") else "0")
 
-        # ── Percentage ──
+        # Percentage
         elif text == "%":
             try:
                 self._set_display(self._fmt(float(current) / 100))
             except ValueError:
                 pass
 
-        # ── Operators ──
+        # Operators
         elif text in "+-*/":
             if current == "Error":
                 return
@@ -196,13 +192,13 @@ class CalculatorApp:
             except ValueError:
                 pass
 
-        # ── Equals ──
+        # Equals
         elif text == "=":
             self._evaluate(update_display=True)
             self.start_new_num  = True
             self.just_evaluated = True
 
-        # ── Digits / Decimal / "00" ──
+        # Digits / Decimal / "00"
         else:
             if current == "Error" or self.start_new_num:
                 # Start fresh
@@ -227,8 +223,7 @@ class CalculatorApp:
             else:
                 self._set_display(current + text)
 
-    # ── Calculation ──────────────────────────────────────────────
-
+    # Calculation
     def _evaluate(self, update_display=False):
         if not self.operator:
             return
@@ -274,8 +269,7 @@ class CalculatorApp:
         except ValueError:
             self._set_display("Error")
 
-    # ── Helpers ──────────────────────────────────────────────────
-
+    # Helpers
     def _set_display(self, value):
         self.display.delete(0, tk.END)
         self.display.insert(0, str(value))
@@ -291,7 +285,6 @@ class CalculatorApp:
         except (OverflowError, ValueError):
             pass
         return str(num)
-
 
 if __name__ == "__main__":
     root = tk.Tk()
